@@ -142,10 +142,13 @@ jobs:
         with:
           name: distributions
           path: dist/
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --notes-file "$RUNNER_TEMP/release-notes.md"
+      - name: Create GitHub release
+        uses: tsilva/.github/.github/actions/publish-github-package-release@59d5769b469fa2b1cdcd463e7484c0215f959dc6
+        with:
+          tag: ${{ github.ref_name }}
+          asset-directory: dist
+          notes-file: ${{ runner.temp }}/release-notes.md
+          require-existing-tag: 'true'
 
   verify-artifacts:
     if: github.event_name == 'workflow_dispatch'
