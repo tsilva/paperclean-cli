@@ -65,7 +65,7 @@ include = [
 ]
 
 [tool.uv]
-exclude-newer = "7 days"
+exclude-newer = "24 hours"
 constraint-dependencies = [
   "mistralai!=2.4.6",
   "guardrails-ai!=0.10.1",
@@ -82,7 +82,7 @@ markers = [
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-src = ["src", "tests", "scripts", ".codex/skills/paperclean-cli_build-release/scripts"]
+src = ["src", "tests", "scripts", ".agents/skills/paperclean-cli_build-release/scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
