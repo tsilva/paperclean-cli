@@ -6,7 +6,7 @@ description: Build, tag, publish, monitor, or verify a PaperClean PyPI release. 
 # Build Release
 
 Read and apply the shared `$private-skills_release-workflow` skill at
-`/Users/tsilva/.codex/skills/private-skills/private-skills_release-workflow/SKILL.md` before execution.
+`/Users/tsilva/.agents/skills/private-skills_release-workflow/SKILL.md` before execution.
 It owns common preflight, publication safeguards, `$private-skills_push` integration,
 workflow monitoring, verification, and reporting. The rules below are this
 project's adapter; they retain its invocation default and required gates.
@@ -69,7 +69,7 @@ the GitHub Release for the same tag.
 Use the existing exact-version verifier:
 
 ```bash
-python .codex/skills/paperclean-cli_build-release/scripts/release_build.py \
+python .agents/skills/paperclean-cli_build-release/scripts/release_build.py \
   wait-pypi --version <version>
 ```
 

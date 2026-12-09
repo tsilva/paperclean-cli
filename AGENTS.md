@@ -9,7 +9,7 @@
 
 ## Releases
 
-Use the repository-level `$paperclean-cli_build-release` skill in `.codex/skills/paperclean-cli_build-release`
+Use the repository-level `$paperclean-cli_build-release` skill in `.agents/skills/paperclean-cli_build-release`
 for Actions release candidates, local metadata-only versioning/tagging, PyPI Trusted Publishing,
 GitHub Release creation, monitoring, and exact-version verification. Never
 upload to PyPI manually or put PyPI credentials on a command line.
@@ -19,11 +19,11 @@ upload to PyPI manually or put PyPI credentials on a command line.
 When specifications exist, use `$private-skills_specs-author` for substantive work and
 specification changes. Follow its shared read/reuse cadence, provisional-scenario
 guidance, proportional detail, decision-based approval, and closing intent check.
-The maintained procedure is `/Users/tsilva/.codex/skills/private-skills/private-skills_specs-author/SKILL.md`.
+The maintained procedure is `/Users/tsilva/.agents/skills/private-skills_specs-author/SKILL.md`.
 
 ## Shared release procedure
 
 The project `paperclean-cli_build-release` skill composes `$private-skills_release-workflow` from
-`/Users/tsilva/.codex/skills/private-skills/private-skills_release-workflow/SKILL.md`.
+`/Users/tsilva/.agents/skills/private-skills_release-workflow/SKILL.md`.
 Read both for release work; keep project commands, version policy, artifact
 requirements, and approval gates in the project adapter.
