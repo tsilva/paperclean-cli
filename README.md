@@ -6,6 +6,12 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://pypi.org/project/paperclean-cli/"><img src="https://img.shields.io/pypi/v/paperclean-cli?label=PyPI" alt="Latest paperclean-cli version on PyPI" /></a>
+  <a href="https://github.com/tsilva/paperclean-cli/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-%E2%89%A53.11-blue" alt="Python 3.11 or newer" /></a>
+  <a href="https://github.com/tsilva/paperclean-cli/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT license" /></a>
+</p>
+
 PaperClean turns rough document photos and scans into cleaner PDFs or images.
 It checks the generated pages for changes to the source content and keeps the
 original page when a replacement fails verification.
