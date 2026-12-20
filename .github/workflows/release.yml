@@ -27,17 +27,10 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
           fetch-depth: 0
       - name: Verify source identity
-        env:
-          EVENT: ${{ github.event_name }}
-          REQUESTED: ${{ inputs.ref || github.sha }}
-          DISPATCH_REF: ${{ github.ref }}
-        run: |
-          test "$(git rev-parse HEAD)" = "$REQUESTED"
-          if [ "$EVENT" = workflow_dispatch ]; then
-            test "$DISPATCH_REF" = refs/heads/main
-            [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ ]]
-            git merge-base --is-ancestor "$REQUESTED" origin/main
-          fi
+        uses: tsilva/.github/.github/actions/verify-release-source@1f27475d95fb1bf53c55d919f1b9bac5219ae753
+        with:
+          dispatch-branch: main
+          dispatch-sha: ${{ inputs.ref }}
       - uses: tsilva/.github/.github/actions/setup-python-uv@8fe53f0c4e69f3a47ffe753516ea1e5b0ebb9b45
         with:
           python-version: "3.11"
@@ -65,17 +58,10 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
           fetch-depth: 0
       - name: Verify source identity
-        env:
-          EVENT: ${{ github.event_name }}
-          REQUESTED: ${{ inputs.ref || github.sha }}
-          DISPATCH_REF: ${{ github.ref }}
-        run: |
-          test "$(git rev-parse HEAD)" = "$REQUESTED"
-          if [ "$EVENT" = workflow_dispatch ]; then
-            test "$DISPATCH_REF" = refs/heads/main
-            [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ ]]
-            git merge-base --is-ancestor "$REQUESTED" origin/main
-          fi
+        uses: tsilva/.github/.github/actions/verify-release-source@1f27475d95fb1bf53c55d919f1b9bac5219ae753
+        with:
+          dispatch-branch: main
+          dispatch-sha: ${{ inputs.ref }}
       - uses: tsilva/.github/.github/actions/setup-python-uv@8fe53f0c4e69f3a47ffe753516ea1e5b0ebb9b45
         with:
           python-version: "3.11"
