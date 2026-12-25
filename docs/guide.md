@@ -68,8 +68,8 @@ overriding earlier ones. The CLI does not read or relaunch legacy manifests.
 
 ## Notes
 
-- Supported inputs are PDF, JPEG, and PNG. Directory traversal is recursive and
-  does not follow directory symlinks.
+- Supported inputs are PDF, JPEG, and PNG. PaperClean rejects a directory symlink
+  supplied as the input and skips symlinks found during recursive scans.
 - Local registration, foreground, canvas, and resolution checks run before mandatory
   five-view model verification. Rejected candidates retry with feedback, then fall
   back to a source-preserving white-paper cleanup that must pass the same verification.

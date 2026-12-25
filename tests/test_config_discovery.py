@@ -94,6 +94,17 @@ def test_discover_recursive_skips_outputs_and_symlinks(tmp_path: Path) -> None:
     assert discover(tmp_path) == [source.resolve()]
 
 
+def test_discover_rejects_directory_symlink_as_input(tmp_path: Path) -> None:
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "page.png").write_bytes(b"x")
+    link = tmp_path / "input"
+    link.symlink_to(outside, target_is_directory=True)
+
+    with pytest.raises(InputError, match="directory symlink"):
+        discover(link)
+
+
 def test_output_override_preserves_document_family(tmp_path: Path) -> None:
     source = tmp_path / "scan.pdf"
     source.write_bytes(b"x")

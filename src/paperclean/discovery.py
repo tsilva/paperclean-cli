@@ -33,7 +33,10 @@ def is_supported(path: Path) -> bool:
 
 
 def discover(input_path: Path) -> list[Path]:
-    path = input_path.expanduser().resolve()
+    path = input_path.expanduser()
+    if path.is_symlink() and path.is_dir():
+        raise InputError(f"refusing to scan a directory symlink: {path}")
+    path = path.resolve()
     if path.is_file():
         if not is_supported(path):
             raise InputError(f"unsupported input type: {path}")
