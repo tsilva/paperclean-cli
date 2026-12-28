@@ -31,7 +31,7 @@ jobs:
         with:
           dispatch-branch: main
           dispatch-sha: ${{ inputs.ref }}
-      - uses: tsilva/.github/.github/actions/setup-python-uv@c73183789a39ae9cb2543ae5c3059c8cbe64121a
+      - uses: tsilva/.github/.github/actions/setup-python-uv@2847031508ac85758de6089ba3f90c90989c29b7
         with:
           python-version: "3.11"
           uv-version: "0.11.13"
@@ -62,7 +62,7 @@ jobs:
         with:
           dispatch-branch: main
           dispatch-sha: ${{ inputs.ref }}
-      - uses: tsilva/.github/.github/actions/setup-python-uv@c73183789a39ae9cb2543ae5c3059c8cbe64121a
+      - uses: tsilva/.github/.github/actions/setup-python-uv@2847031508ac85758de6089ba3f90c90989c29b7
         with:
           python-version: "3.11"
           uv-version: "0.11.13"
@@ -155,7 +155,7 @@ jobs:
           [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$REQUESTED"
           git merge-base --is-ancestor "$REQUESTED" origin/main
-      - uses: tsilva/.github/.github/actions/setup-python-uv@c73183789a39ae9cb2543ae5c3059c8cbe64121a
+      - uses: tsilva/.github/.github/actions/setup-python-uv@2847031508ac85758de6089ba3f90c90989c29b7
         with:
           python-version: "3.11"
           uv-version: "0.11.13"
